@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khazana - Local Boutique E-commerce</title>
+    <meta name="description" content="Khazana: Your local boutique's online storefront for unique fashion and handcrafted goods. Shop new arrivals, exclusive collections, and more.">
+    <link rel="icon" href="https://via.placeholder.com/32x32/6a0572/ffffff?text=K" type="image/x-icon">
+    <style>
+        /* Basic Reset & Base Styles */
+        :root {
+            --primary-color: #6a0572; /* Deep Plum */
+            --secondary-color: #9c27b0; /* Amethyst */
+            --accent-color: #ffc107; /* Amber */
+            --text-color: #333;
+            --light-bg: #f8f8f8;
+            --white: #fff;
+            --border-color: #eee;
+            --shadow-light: 0 2px 8px rgba(0,0,0,0.1);
+            --transition-speed: 0.3s ease;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button, input[type="submit"] {
+            cursor: pointer;
+            border: none;
+            padding: 10px 15px;
+            font-size: 1rem;
+            border-radius: 5px;
+            transition: background-color var(--transition-speed);
+        }
+
+        button.primary, input[type="submit"].primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        button.primary:hover, input[type="submit"].primary:hover {
+            background-color: var(--secondary-color);
+        }
+
+        button.secondary {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+        }
+
+        button.secondary:hover {
+            background-color: #e0b000;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            flex-shrink: 0; /* Prevent logo from shrinking */
+        }
+        .logo a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap; /* Allow nav items to wrap */
+            justify-content: center; /* Center nav items when wrapped */
+        }
+
+        nav a {
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color var(--transition-speed);
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-shrink: 0;
+            margin-left: auto; /* Push actions to the right */
+        }
+        .header-actions button {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            padding: 5px;
+            transition: color var(--transition-speed);
+        }
+        .header-actions button:hover {
+            color: var(--primary-color);
+        }
+
+        /* Main Content Area */
+        main {
+            flex-grow: 1; /* Allows main to take up available space */
+            padding: 2rem 0;
+        }
+
+        section {
+            display: none; /* All sections are hidden by default */
+        }
+
+        section.active {
+            display: block; /* Only active section is shown */
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://via.placeholder.com/1600x600/6a0572/ffffff?text=Khazana+Boutique') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 1rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Product Card */
+        .product-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: var(--shadow-light);
+            transition: transform var(--transition-speed);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .product-card-content {
+            padding: 1rem;
+        }
+
+        .product-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .product-card p.price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+
+        .product-card button {
+            width: 100%;
+            padding: 10px;
+        }
+
+        /* Product Detail Page */
+        .product-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+        }
+        .product-detail-images {
+            flex: 1;
+        }
+        .product-detail-main-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .product-detail-thumbnails {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 5px; /* For scrollbar visibility */
+        }
+        .product-detail-thumbnails img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border: 2px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: border-color var(--transition-speed);
+        }
+        .product-detail-thumbnails img:hover,
+        .product-detail-thumbnails img.active {
+            border-color: var(--primary-color);
+        }
+        .product-detail-info {
+            flex: 1;
+        }
+        .product-detail h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        .product-detail .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+        .product-detail .rating {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        .product-detail .description {
+            margin-bottom: 1.5rem;
+        }
+        .product-detail .variants label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        .product-detail .variant-options {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .product-detail .variant-option {
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color var(--transition-speed), border-color var(--transition-speed);
+        }
+        .product-detail .variant-option.selected {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+        .product-detail .add-to-cart {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .product-detail .add-to-cart input {
+            width: 80px;
+            text-align: center;
+            margin-bottom: 0;
+        }
+        .product-detail .reviews {
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+        .review-item {
+            background-color: var(--light-bg);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        .review-item h4 {
+            margin-bottom: 0.5rem;
+        }
+        .review-item .rating {
+            color: var(--accent-color);
+            font-size: 0.9em;
+            margin-bottom: 0.5rem;
+        }
+        .review-item p {
+            font-size: 0.9em;
+        }
+
+        /* Cart Page */
+        .cart-summary {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+        .cart-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+        .cart-item-details {
+            flex-grow: 1;
+        }
+        .cart-item-details h3 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        .cart-item-details p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .cart-item-actions input {
+            width: 60px;
+            text-align: center;
+            margin-bottom: 0;
+        }
+        .cart-item-price {
+            font-weight: bold;
+            width: 80px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .cart-totals {
+            margin-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+        .cart-totals div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        .cart-totals .total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .promo-code {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .promo-code input {
+            flex-grow: 1;
+            margin-bottom: 0;
+        }
+        .promo-code button {
+            flex-shrink: 0;
+        }
+        .checkout-button-wrapper {
+            text-align: right;
+            margin-top: 1rem;
+        }
+
+        /* Checkout Page */
+        .checkout-page-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        .checkout-section {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+        }
+        .checkout-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .payment-options label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Account Page */
+        .account-page-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        .order-history-item, .address-card {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+            margin-bottom: 1rem;
+        }
+        .order-history-item h4, .address-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
+        .order-history-item p, .address-card p {
+            margin-bottom: 0.5rem;
+        }
+        .order-history-item .status {
+            font-weight: bold;
+            color: green;
+        }
+        .order-history-item button {
+            margin-top: 1rem;
+            margin-right: 0.5rem;
+        }
+        .return-request-form {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+            margin-top: 2rem;
+        }
+
+        /* Search & Filter */
+        .search-filters {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .search-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .search-input-group input {
+            flex-grow: 1;
+            margin-bottom: 0;
+        }
+        .filters-panel {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+        }
+        .filters-panel h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .filter-group {
+            margin-bottom: 1rem;
+        }
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .filter-group select, .filter-group input[type="range"] {
+            margin-bottom: 0;
+        }
+        .filter-group .color-options {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: border-color var(--transition-speed);
+        }
+        .color-option.selected {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px var(--primary-color);
+        }
+
+        /* FAQ & Policy */
+        .accordion .accordion-item {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+        }
+        .accordion .accordion-header {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: var(--primary-color);
+            background-color: var(--light-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .accordion .accordion-header:hover {
+            background-color: #e6e6e6;
+        }
+        .accordion .accordion-header::after {
+            content: '+';
+            font-size: 1.5rem;
+        }
+        .accordion .accordion-header.active::after {
+            content: '-';
+        }
+        .accordion .accordion-content {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            background-color: var(--white);
+        }
+        .accordion .accordion-item.active .accordion-content {
+            max-height: 200px; /* Adjust based on expected content height */
+            padding: 1rem 1.5rem;
+        }
+        .policy-section {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+            margin-bottom: 2rem;
+        }
+        .policy-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Forms (Login/Signup) */
+        .auth-form-wrapper {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-light);
+            max-width: 400px;
+            margin: 2rem auto;
+        }
+        .auth-form-wrapper h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        .auth-form-wrapper p.error {
+            color: #d32f2f; /* Red */
+            margin-top: -0.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .auth-form-wrapper p.success {
+            color: #4CAF50; /* Green */
+            margin-top: -0.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .auth-form-wrapper .form-toggle {
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .auth-form-wrapper .form-toggle a {
+            font-weight: bold;
+        }
+
+        /* Data Demo */
+        #data-demo-page {
+            text-align: center;
+        }
+        #data-output {
+            background-color: #f0f0f0;
+            border: 1px dashed #ccc;
+            padding: 1rem;
+            margin-top: 1rem;
+            min-height: 100px;
+            text-align: left;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            border-radius: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: auto; /* Push footer to bottom */
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            color: var(--white);
+            transition: color var(--transition-speed);
+        }
+
+        .footer-nav a:hover {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .social-media a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            transition: color var(--transition-speed);
+        }
+
+        .social-media a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .hidden { display: none !important; }
+
+        /* Responsive Adjustments */
+        @media (min-width: 768px) {
+            .header-content {
+                flex-wrap: nowrap;
+            }
+            nav ul {
+                justify-content: flex-start;
+                margin-left: 2rem;
+            }
+            .header-actions {
+                margin-left: 0; /* Reset margin for larger screens */
+            }
+            .product-detail {
+                flex-direction: row;
+            }
+            .checkout-page-content,
+            .account-page-content {
+                grid-template-columns: 2fr 1fr; /* Example split for main content and sidebar */
+            }
+            .search-filters {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+            .filters-panel {
+                flex-shrink: 0;
+                width: 250px;
+            }
+            .search-results-grid {
+                flex-grow: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <h1 class="logo"><a href="#" data-nav-target="home-page">Khazana</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-nav-target="home-page">Home</a></li>
+                    <li><a href="#" class="nav-link" data-nav-target="shop-page">Shop</a></li>
+                    <li><a href="#" class="nav-link" data-nav-target="cart-page">Cart</a></li>
+                    <li><a href="#" class="nav-link" data-nav-target="account-page">Account</a></li>
+                    <li><a href="#" class="nav-link" data-nav-target="faq-policy-page">FAQ</a></li>
+                    <li><a href="#" class="nav-link" data-nav-target="data-demo-page">API Demo</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button aria-label="Search" data-nav-target="search-results-page">🔍</button>
+                <button aria-label="Cart" data-nav-target="cart-page">🛒 <span id="cart-count">(0)</span></button>
+                <button aria-label="Account" data-nav-target="account-page">👤</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home-page" class="active">
+            <div class="hero">
+                <h2>Discover Your Unique Style at Khazana</h2>
+                <p>Curated collections of handcrafted goods and modern fashion.</p>
+                <button class="primary" data-nav-target="shop-page">Shop Now</button>
+            </div>
+
+            <h2 class="text-center mb-2">Featured Collections</h2>
+            <div class="grid">
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/400x300/F0F8FF/333?text=Ethnic+Wear" alt="Ethnic Wear Collection">
+                    <div class="product-card-content">
+                        <h3>Ethnic Wear</h3>
+                        <p class="price">Starting from $49.99</p>
+                        <button class="primary" data-nav-target="shop-page">View Collection</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/400x300/FAEBD7/333?text=Jewelry" alt="Handcrafted Jewelry Collection">
+                    <div class="product-card-content">
+                        <h3>Handcrafted Jewelry</h3>
+                        <p class="price">Starting from $29.99</p>
+                        <button class="primary" data-nav-target="shop-page">View Collection</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/400x300/E0FFFF/333?text=Home+Decor" alt="Home Decor Collection">
+                    <div class="product-card-content">
+                        <h3>Home Decor</h3>
+                        <p class="price">Starting from $19.99</p>
+                        <button class="primary" data-nav-target="shop-page">View Collection</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/400x300/F5DEB3/333?text=Accessories" alt="Accessories Collection">
+                    <div class="product-card-content">
+                        <h3>Unique Accessories</h3>
+                        <p class="price">Starting from $15.00</p>
+                        <button class="primary" data-nav-target="shop-page">View Collection</button>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="text-center mb-2" style="margin-top: 3rem;">New Arrivals</h2>
+            <div class="grid">
+                <div class="product-card" data-product-id="prod001">
+                    <img src="https://via.placeholder.com/400x300/C0C0C0/333?text=Product+1" alt="Elegant Silk Scarf">
+                    <div class="product-card-content">
+                        <h3>Elegant Silk Scarf</h3>
+                        <p class="price">$35.00</p>
+                        <button class="primary add-to-cart-btn" data-product-id="prod001">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" data-product-id="prod002">
+                    <img src="https://via.placeholder.com/400x300/A9A9A9/333?text=Product+2" alt="Hand-Embroidered Clutch">
+                    <div class="product-card-content">
+                        <h3>Hand-Embroidered Clutch</h3>
+                        <p class="price">$75.00</p>
+                        <button class="primary add-to-cart-btn" data-product-id="prod002">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" data-product-id="prod003">
+                    <img src="https://via.placeholder.com/400x300/808080/FFF?text=Product+3" alt="Bohemian Maxi Dress">
+                    <div class="product-card-content">
+                        <h3>Bohemian Maxi Dress</h3>
+                        <p class="price">$120.00</p>
+                        <button class="primary add-to-cart-btn" data-product-id="prod003">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card" data-product-id="prod004">
+                    <img src="https://via.placeholder.com/400x300/696969/FFF?text=Product+4" alt="Silver Filigree Earrings">
+                    <div class="product-card-content">
+                        <h3>Silver Filigree Earrings</h3>
+                        <p class="price">$50.00</p>
+                        <button class="primary add-to-cart-btn" data-product-id="prod004">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop/Category Grid Page -->
+        <section id="shop-page">
+            <h2 class="text-center mb-2">Our Shop</h2>
+            <div class="search-filters">
+                <div class="filters-panel">
+                    <h4>Filters</h4>
+                    <div class="filter-group">
+                        <label for="category-filter">Category</label>
+                        <select id="category-filter">
+                            <option value="">All Categories</option>
+                            <option value="ethnic-wear">Ethnic Wear</option>
+                            <option value="jewelry">Jewelry</option>
+                            <option value="home-decor">Home Decor</option>
+                            <option value="accessories">Accessories</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="price-range">Price Range</label>
+                        <input type="range" id="price-range" min="0" max="200" value="200">
+                        <span id="price-value">$0 - $200</span>
+                    </div>
+                    <div class="filter-group">
+                        <label>Color</label>
+                        <div class="color-options">
+                            <span class="color-option" style="background-color: red;" data-color="red" aria-label="Red"></span>
+                            <span class="color-option" style="background-color: blue;" data-color="blue" aria-label="Blue"></span>
+                            <span class="color-option" style="background-color: green;" data-color="green" aria-label="Green"></span>
+                            <span class="color-option" style="background-color: black;" data-color="black" aria-label="Black"></span>
+                            <span class="color-option" style="background-color: white; border-color: #ccc;" data-color="white" aria-label="White"></span>
+                        </div>
+                    </div>
+                    <button class="secondary">Apply Filters</button>
+                </div>
+                <div class="product-grid search-results-grid grid">
+                    <!-- Products will be loaded here based on filters (placeholder) -->
+                    <div class="product-card" data-product-id="prod005">
+                        <img src="https://via.placeholder.com/400x300/ADD8E6/333?text=Product+5" alt="Blue Embroidered Kurti">
+                        <div class="product-card-content">
+                            <h3>Blue Embroidered Kurti</h3>
+                            <p class="price">$85.00</p>
+                            <button class="primary add-to-cart-btn" data-product-id="prod005">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="prod006">
+                        <img src="https://via.placeholder.com/400x300/F08080/333?text=Product+6" alt="Red Statement Necklace">
+                        <div class="product-card-content">
+                            <h3>Red Statement Necklace</h3>
+                            <p class="price">$60.00</p>
+                            <button class="primary add-to-cart-btn" data-product-id="prod006">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="prod007">
+                        <img src="https://via.placeholder.com/400x300/90EE90/333?text=Product+7" alt="Green Cushion Cover Set">
+                        <div class="product-card-content">
+                            <h3>Green Cushion Cover Set</h3>
+                            <p class="price">$40.00</p>
+                            <button class="primary add-to-cart-btn" data-product-id="prod007">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-card" data-product-id="prod008">
+                        <img src="https://via.placeholder.com/400x300/DDA0DD/333?text=Product+8" alt="Purple Leather Wallet">
+                        <div class="product-card-content">
+                            <h3>Purple Leather Wallet</h3>
+                            <p class="price">$55.00</p>
+                            <button class="primary add-to-cart-btn" data-product-id="prod008">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Detail Page (Example) -->
+        <section id="product-detail-page">
+            <div class="product-detail">
+                <div class="product-detail-images">
+                    <img src="https://via.placeholder.com/600x400/C0C0C0/333?text=Product+Detail+Image+1" alt="Elegant Silk Scarf - Front" class="product-detail-main-img" id="main-product-image">
+                    <div class="product-detail-thumbnails">
+                        <img src="https://via.placeholder.com/100x100/C0C0C0/333?text=Img1" alt="Thumbnail 1" class="active" data-full-src="https://via.placeholder.com/600x400/C0C0C0/333?text=Product+Detail+Image+1">
+                        <img src="https://via.placeholder.com/100x100/C0C0C0/555?text=Img2" alt="Thumbnail 2" data-full-src="https://via.placeholder.com/600x400/C0C0C0/555?text=Product+Detail+Image+2">
+                        <img src="https://via.placeholder.com/100x100/C0C0C0/777?text=Img3" alt="Thumbnail 3" data-full-src="https://via.placeholder.com/600x400/C0C0C0/777?text=Product+Detail+Image+3">
+                    </div>
+                </div>
+                <div class="product-detail-info">
+                    <h2>Elegant Silk Scarf</h2>
+                    <p class="price">$35.00</p>
+                    <div class="rating">⭐⭐⭐⭐ (4.5/5 stars, 12 reviews)</div>
+                    <p class="description">
+                        Discover the luxurious feel of our Elegant Silk Scarf, crafted from 100% pure silk.
+                        Featuring intricate patterns and vibrant colors, this scarf is a versatile accessory for any occasion.
+                        Perfect for adding a touch of sophistication to your ensemble.
+                    </p>
+
+                    <div class="variants">
+                        <label>Color:</label>
+                        <div class="variant-options" data-variant-type="color">
+                            <span class="variant-option selected" data-variant-value="red">Red</span>
+                            <span class="variant-option" data-variant-value="blue">Blue</span>
+                            <span class="variant-option" data-variant-value="green">Green</span>
+                        </div>
+                    </div>
+                    <div class="variants">
+                        <label>Size:</label>
+                        <div class="variant-options" data-variant-type="size">
+                            <span class="variant-option selected" data-variant-value="one-size">One Size</span>
+                        </div>
+                    </div>
+                    <p class="stock-level">In Stock: <span id="current-stock">15</span> units</p>
+
+                    <div class="add-to-cart">
+                        <input type="number" value="1" min="1" max="15" id="product-quantity">
+                        <button class="primary add-to-cart-btn" data-product-id="prod001-detail">Add to Cart</button>
+                    </div>
+
+                    <div class="reviews">
+                        <h3>Customer Reviews</h3>
+                        <div class="review-item">
+                            <h4>Jane Doe <span class="rating">⭐⭐⭐⭐⭐</span></h4>
+                            <p>Absolutely beautiful scarf! The colors are even more vibrant in person, and the silk feels incredibly soft. Highly recommend!</p>
+                            <span><em>Posted on: 2023-10-26</em></span>
+                        </div>
+                        <div class="review-item">
+                            <h4>John Smith <span class="rating">⭐⭐⭐⭐</span></h4>
+                            <p>Good quality scarf, exactly as described. Shipping was a bit slow, but overall happy with the purchase.</p>
+                            <span><em>Posted on: 2023-10-20</em></span>
+                        </div>
+                        <button class="secondary">Write a Review</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Page -->
+        <section id="cart-page">
+            <h2 class="text-center mb-2">Your Shopping Cart</h2>
+            <div class="cart-summary">
+                <div id="cart-items">
+                    <!-- Cart items will be dynamically loaded here by JS -->
+                    <div class="cart-item">
+                        <img src="https://via.placeholder.com/100x100/C0C0C0/333?text=Product+1" alt="Elegant Silk Scarf">
+                        <div class="cart-item-details">
+                            <h3>Elegant Silk Scarf</h3>
+                            <p>Color: Red, Size: One Size</p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <input type="number" value="1" min="1" data-product-id="prod001" class="cart-item-qty">
+                            <button class="secondary remove-from-cart-btn" data-product-id="prod001">Remove</button>
+                        </div>
+                        <div class="cart-item-price">$35.00</div>
+                    </div>
+                    <div class="cart-item">
+                        <img src="https://via.placeholder.com/100x100/A9A9A9/333?text=Product+2" alt="Hand-Embroidered Clutch">
+                        <div class="cart-item-details">
+                            <h3>Hand-Embroidered Clutch</h3>
+                            <p>Color: Black</p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <input type="number" value="1" min="1" data-product-id="prod002" class="cart-item-qty">
+                            <button class="secondary remove-from-cart-btn" data-product-id="prod002">Remove</button>
+                        </div>
+                        <div class="cart-item-price">$75.00</div>
+                    </div>
+                </div>
+
+                <div class="promo-code">
+                    <input type="text" placeholder="Enter promo code" id="promo-code-input">
+                    <button class="primary" id="apply-promo-btn">Apply</button>
+                </div>
+
+                <div class="cart-totals">
+                    <div>
+                        <span>Subtotal:</span>
+                        <span id="cart-subtotal">$110.00</span>
+                    </div>
+                    <div>
+                        <span>Shipping:</span>
+                        <span id="cart-shipping">$5.00</span>
+                    </div>
+                    <div>
+                        <span>Discount:</span>
+                        <span id="cart-discount">-$0.00</span>
+                    </div>
+                    <div class="total">
+                        <span>Total:</span>
+                        <span id="cart-total">$115.00</span>
+                    </div>
+                </div>
+                <div class="checkout-button-wrapper">
+                    <button class="primary" data-nav-target="checkout-page">Proceed to Checkout</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Page -->
+        <section id="checkout-page">
+            <h2 class="text-center mb-2">Checkout</h2>
+            <div class="checkout-page-content">
+                <div class="checkout-section">
+                    <h3>Shipping Information</h3>
+                    <form id="shipping-form">
+                        <div class="form-group">
+                            <label for="full-name">Full Name</label>
+                            <input type="text" id="full-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address-line1">Address Line 1</label>
+                            <input type="text" id="address-line1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address-line2">Address Line 2 (Optional)</label>
+                            <input type="text" id="address-line2">
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="state">State / Province</label>
+                            <input type="text" id="state" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zip-code">Zip / Postal Code</label>
+                            <input type="text" id="zip-code" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <input type="text" id="country" value="USA" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="checkout-section">
+                    <h3>Payment Information</h3>
+                    <form id="payment-form">
+                        <div class="form-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" placeholder="**** **** **** ****" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="exp-date">Expiration Date</label>
+                            <input type="text" id="exp-date" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="***" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-name">Name on Card</label>
+                            <input type="text" id="card-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="save-payment"> Save payment info for next time
+                            </label>
+                        </div>
+                    </form>
+                    <hr>
+                    <h3 style="margin-top: 1.5rem;">Order Summary</h3>
+                    <div class="cart-totals">
+                        <div>
+                            <span>Subtotal:</span>
+                            <span id="checkout-subtotal">$110.00</span>
+                        </div>
+                        <div>
+                            <span>Shipping:</span>
+                            <span id="checkout-shipping">$5.00</span>
+                        </div>
+                        <div>
+                            <span>Discount:</span>
+                            <span id="checkout-discount">-$0.00</span>
+                        </div>
+                        <div class="total">
+                            <span>Total:</span>
+                            <span id="checkout-total">$115.00</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="primary" style="width: 100%; margin-top: 1.5rem;" id="place-order-btn">Place Order</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Account / Orders / Returns Page -->
+        <section id="account-page">
+            <h2 class="text-center mb-2">My Account</h2>
+            <div class="account-page-content">
+                <div class="account-section">
+                    <h3>Order History</h3>
+                    <div id="order-history">
+                        <div class="order-history-item">
+                            <h4>Order #KHAZ-2023-001 <span class="status">(Delivered)</span></h4>
+                            <p>Date: 2023-10-15 | Total: $115.00</p>
+                            <p>Items: Elegant Silk Scarf, Hand-Embroidered Clutch</p>
+                            <button class="secondary">View Details</button>
+                            <button class="secondary">Re-order</button>
+                        </div>
+                        <div class="order-history-item">
+                            <h4>Order #KHAZ-2023-002 <span class="status">(Processing)</span></h4>
+                            <p>Date: 2023-10-20 | Total: $85.00</p>
+                            <p>Items: Blue Embroidered Kurti</p>
+                            <button class="secondary">View Details</button>
+                            <button class="secondary">Cancel Order</button>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 2rem;">Saved Addresses</h3>
+                    <div id="saved-addresses">
+                        <div class="address-card">
+                            <h4>Primary Shipping Address</h4>
+                            <p>John Doe</p>
+                            <p>123 Main St, Apt 4B</p>
+                            <p>Anytown, CA 90210</p>
+                            <p>USA</p>
+                            <button class="secondary">Edit</button>
+                            <button class="secondary">Remove</button>
+                        </div>
+                    </div>
+                    <button class="primary" style="margin-top: 1rem;">Add New Address</button>
+
+                    <h3 style="margin-top: 2rem;">Profile Details</h3>
+                    <form id="profile-details-form">
+                        <div class="form-group">
+                            <label for="profile-email">Email</label>
+                            <input type="email" id="profile-email" value="user@example.com" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-name">Name</label>
+                            <input type="text" id="profile-name" value="Jane Doe">
+                        </div>
+                        <button class="primary" type="submit">Update Profile</button>
+                        <button class="secondary" id="logout-btn">Logout</button>
+                    </form>
+                </div>
+                <div class="return-request-form">
+                    <h3>Initiate a Return</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="return-order-id">Order ID</label>
+                            <input type="text" id="return-order-id" placeholder="e.g., KHAZ-2023-001" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="return-reason">Reason for Return</label>
+                            <textarea id="return-reason" rows="4" required></textarea>
+                        </div>
+                        <button class="primary" type="submit">Submit Return Request</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Results Page -->
+        <section id="search-results-page">
+            <h2 class="text-center mb-2">Search Results</h2>
+            <div class="search-filters">
+                <div class="search-input-group">
+                    <input type="text" id="search-input" placeholder="Search products...">
+                    <button class="primary">Search</button>
+                </div>
+                <div class="filters-panel">
+                    <h4>Filter Search Results</h4>
+                    <div class="filter-group">
+                        <label for="search-category-filter">Category</label>
+                        <select id="search-category-filter">
+                            <option value="">All Categories</option>
+                            <option value="ethnic-wear">Ethnic Wear</option>
+                            <option value="jewelry">Jewelry</option>
+                        </select>
+                    </div>
+                    <button class="secondary">Apply Filters</button>
+                </div>
+            </div>
+            <div id="search-results-grid" class="grid">
+                <!-- Search results will be loaded here -->
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/400x300/F0F8FF/333?text=Search+Result+1" alt="Found Product 1">
+                    <div class="product-card-content">
+                        <h3>Found Product 1</h3>
+                        <p class="price">$50.00</p>
+                        <button class="primary add-to-cart-btn" data-product-id="search-prod1">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ & Shipping Policy Page -->
+        <section id="faq-policy-page">
+            <h2 class="text-center mb-2">Help Center</h2>
+
+            <div class="policy-section">
+                <h3>Frequently Asked Questions</h3>
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            What are your shipping options?
+                        </div>
+                        <div class="accordion-content">
+                            <p>We offer standard and express shipping options. Standard shipping typically takes 5-7 business days, while express shipping takes 2-3 business days. Shipping costs vary based on location and selected speed.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            How can I track my order?
+                        </div>
+                        <div class="accordion-content">
+                            <p>Once your order is shipped, you will receive an email with a tracking number and a link to track your package. You can also log in to your account and view your order history for tracking information.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            What is your return policy?
+                        </div>
+                        <div class="accordion-content">
+                            <p>We accept returns of unworn, unwashed, and undamaged items within 30 days of purchase for a full refund or exchange. Custom or personalized items are not eligible for return. Please see our full return policy below for more details.</p>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            Do you offer international shipping?
+                        </div>
+                        <div class="accordion-content">
+                            <p>Yes, we do! International shipping rates and times will be calculated at checkout. Please note that customers are responsible for any customs duties or taxes incurred.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="policy-section">
+                <h3>Shipping Policy</h3>
+                <p>Khazana is committed to delivering your unique items promptly and securely. We partner with reliable carriers to ensure your order reaches you in perfect condition.</p>
+                <h4>Domestic Shipping:</h4>
+                <ul>
+                    <li>Standard Shipping (5-7 business days): $5.00, Free on orders over $100.</li>
+                    <li>Express Shipping (2-3 business days): $15.00.</li>
+                </ul>
+                <h4>International Shipping:</h4>
+                <ul>
+                    <li>Rates calculated at checkout based on destination and weight.</li>
+                    <li>Delivery times vary by country (typically 7-21 business days).</li>
+                    <li>Customs duties and taxes are the responsibility of the recipient.</li>
+                </ul>
+                <p>Orders are processed within 1-2 business days. You will receive a shipping confirmation email with tracking information once your order leaves our warehouse.</p>
+            </div>
+
+            <div class="policy-section">
+                <h3>Return Policy</h3>
+                <p>Your satisfaction is our priority at Khazana. If you're not entirely happy with your purchase, we're here to help.</p>
+                <ul>
+                    <li><strong>Eligibility:</strong> Items must be returned within 30 days of purchase, unworn, unwashed, and in their original condition with all tags attached.</li>
+                    <li><strong>Refunds:</strong> Full refunds will be issued to the original payment method, excluding original shipping charges.</li>
+                    <li><strong>Exchanges:</strong> We offer exchanges for different sizes or colors of the same item, subject to availability.</li>
+                    <li><strong>Non-Returnable Items:</strong> Custom-made, personalized, or final sale items cannot be returned or exchanged.</li>
+                    <li><strong>Process:</strong> To initiate a return, please visit your account page and use the 'Initiate a Return' form, or contact our customer service.</li>
+                </ul>
+                <p>Please allow 5-10 business days for your return to be processed once we receive it. We recommend using a trackable shipping service for returns.</p>
+            </div>
+        </section>
+
+        <!-- Login Form -->
+        <section id="login-page" class="auth-form-wrapper">
+            <h2>Login to Khazana</h2>
+            <form id="login-form">
+                <p class="error" id="login-error" aria-live="polite" hidden></p>
+                <p class="success" id="login-success" aria-live="polite" hidden></p>
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="primary">Login</button>
+                <p class="form-toggle">Don't have an account? <a href="#" data-auth-toggle="signup">Sign Up</a></p>
+            </form>
+        </section>
+
+        <!-- Signup Form -->
+        <section id="signup-page" class="auth-form-wrapper">
+            <h2>Create Your Khazana Account</h2>
+            <form id="signup-form">
+                <p class="error" id="signup-error" aria-live="polite" hidden></p>
+                <p class="success" id="signup-success" aria-live="polite" hidden></p>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required autocomplete="new-password">
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm-password">Confirm Password</label>
+                    <input type="password" id="signup-confirm-password" required autocomplete="new-password">
+                </div>
+                <button type="submit" class="primary">Sign Up</button>
+                <p class="form-toggle">Already have an account? <a href="#" data-auth-toggle="login">Login</a></p>
+            </form>
+        </section>
+
+        <!-- API Data Demo Page -->
+        <section id="data-demo-page">
+            <h2 class="text-center mb-2">API Data Demo</h2>
+            <div class="data-demo-wrapper auth-form-wrapper">
+                <p>This section demonstrates fetching data from a mock backend. The JS is designed not to crash if the backend is unavailable.</p>
+                <button class="primary" id="fetch-data-btn">Fetch Data from http://localhost:5001/api/data</button>
+                <div id="data-output">
+                    No data fetched yet.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-nav">
+                <ul>
+                    <li><a href="#" data-nav-target="home-page">Home</a></li>
+                    <li><a href="#" data-nav-target="shop-page">Shop</a></li>
+                    <li><a href="#" data-nav-target="faq-policy-page">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="social-media">
+                <a href="#" aria-label="Facebook">📘</a>
+                <a href="#" aria-label="Instagram">📸</a>
+                <a href="#" aria-label="Twitter">🐦</a>
+            </div>
+            <p>&copy; 2023 Khazana Boutique. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link, [data-nav-target]');
+            const sections = document.querySelectorAll('main section');
+            const cartCountSpan = document.getElementById('cart-count');
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const loginError = document.getElementById('login-error');
+            const loginSuccess = document.getElementById('login-success');
+            const signupError = document.getElementById('signup-error');
+            const signupSuccess = document.getElementById('signup-success');
+            const fetchDataBtn = document.getElementById('fetch-data-btn');
+            const dataOutput = document.getElementById('data-output');
+            const authToggleLinks = document.querySelectorAll('[data-auth-toggle]');
+            const logoutBtn = document.getElementById('logout-btn');
+            const shopNowBtn = document.querySelector('.hero button');
+            const productCards = document.querySelectorAll('.product-card'); // For clicking to PDP
+            const mainProductImage = document.getElementById('main-product-image');
+            const productThumbnails = document.querySelectorAll('.product-detail-thumbnails img');
+            const variantOptions = document.querySelectorAll('.variant-options .variant-option');
+            const addToCartBtns = document.querySelectorAll('.add-to-cart-btn');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const accordions = document.querySelectorAll('.accordion-item');
+            const priceRangeInput = document.getElementById('price-range');
+            const priceValueSpan = document.getElementById('price-value');
+            const colorOptions = document.querySelectorAll('.color-option');
+
+
+            // --- Navigation Logic ---
+            const showPage = (targetId) => {
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                } else {
+                    console.warn(`Section with ID '${targetId}' not found.`);
+                }
+
+                navLinks.forEach(link => link.classList.remove('active'));
+                const activeLink = document.querySelector(`[data-nav-target="${targetId}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active');
+                }
+                 // Hide all auth related messages on page change
+                [loginError, loginSuccess, signupError, signupSuccess].forEach(el => {
+                    if (el) el.hidden = true;
+                });
+
+                // Scroll to top of the page when navigating
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = e.currentTarget.getAttribute('data-nav-target');
+                    if (target) {
+                        showPage(target);
+                    }
+                });
+            });
+
+            // Handle "Shop Now" button on hero
+            if (shopNowBtn) {
+                shopNowBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showPage('shop-page');
+                });
+            }
+
+            // Initially show home page
+            showPage('home-page');
+
+            // --- Cart Logic (Client-side Placeholder) ---
+            let cart = JSON.parse(localStorage.getItem('khazanaCart')) || [];
+
+            const updateCartCount = () => {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCountSpan.textContent = `(${totalItems})`;
+            };
+
+            const saveCart = () => {
+                localStorage.setItem('khazanaCart', JSON.stringify(cart));
+            };
+
+            const addToCart = (productId, quantity = 1, productDetails = {}) => {
+                const existingItem = cart.find(item => item.id === productId);
+                if (existingItem) {
+                    existingItem.quantity += quantity;
+                } else {
+                    cart.push({ id: productId, quantity, ...productDetails });
+                }
+                saveCart();
+                updateCartCount();
+                alert(`${productDetails.name || 'Item'} added to cart!`);
+                renderCart(); // Re-render cart if on cart page
+            };
+
+            // Event delegation for "Add to Cart" buttons
+            document.body.addEventListener('click', (e) => {
+                if (e.target.classList.contains('add-to-cart-btn')) {
+                    const productId = e.target.getAttribute('data-product-id');
+                    const productCard = e.target.closest('.product-card');
+                    let productDetails = {};
+                    if (productCard) {
+                        productDetails.name = productCard.querySelector('h3')?.textContent || 'Unknown Product';
+                        productDetails.price = productCard.querySelector('.price')?.textContent || '$0.00';
+                        productDetails.image = productCard.querySelector('img')?.src || 'https://via.placeholder.com/100x100';
+                    } else if (e.target.closest('#product-detail-page')) {
+                        // For PDP, get details from the product-detail section
+                        productDetails.name = document.querySelector('#product-detail-page h2')?.textContent || 'Unknown Product';
+                        productDetails.price = document.querySelector('#product-detail-page .price')?.textContent || '$0.00';
+                        productDetails.image = document.getElementById('main-product-image')?.src || 'https://via.placeholder.com/100x100';
+                        const selectedColor = document.querySelector('.variant-options[data-variant-type="color"] .variant-option.selected')?.getAttribute('data-variant-value');
+                        const selectedSize = document.querySelector('.variant-options[data-variant-type="size"] .variant-option.selected')?.getAttribute('data-variant-value');
+                        productDetails.variant = { color: selectedColor, size: selectedSize };
+                        const quantityInput = document.getElementById('product-quantity');
+                        const quantity = parseInt(quantityInput.value, 10) || 1;
+                        addToCart(productId, quantity, productDetails);
+                        return; // Exit as cart addition already handled with quantity
+                    }
+                    addToCart(productId, 1, productDetails);
+                }
+            });
+
+            // Function to render cart items on the cart page
+            const renderCart = () => {
+                if (!cartItemsContainer) return;
+
+                cartItemsContainer.innerHTML = '';
+                let subtotal = 0;
+
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="text-center">Your cart is empty.</p>';
+                    document.getElementById('cart-subtotal').textContent = '$0.00';
+                    document.getElementById('cart-shipping').textContent = '$0.00';
+                    document.getElementById('cart-discount').textContent = '$0.00';
+                    document.getElementById('cart-total').textContent = '$0.00';
+                    document.getElementById('checkout-subtotal').textContent = '$0.00';
+                    document.getElementById('checkout-shipping').textContent = '$0.00';
+                    document.getElementById('checkout-discount').textContent = '$0.00';
+                    document.getElementById('checkout-total').textContent = '$0.00';
+                    return;
+                }
+
+                cart.forEach(item => {
+                    const price = parseFloat(item.price.replace(/[^0-9.-]+/g,""));
+                    const itemTotal = price * item.quantity;
+                    subtotal += itemTotal;
+
+                    const cartItemElement = document.createElement('div');
+                    cartItemElement.classList.add('cart-item');
+                    cartItemElement.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-details">
+                            <h3>${item.name}</h3>
+                            ${item.variant ? `<p>${item.variant.color ? `Color: ${item.variant.color}, ` : ''}${item.variant.size ? `Size: ${item.variant.size}` : ''}</p>` : ''}
+                        </div>
+                        <div class="cart-item-actions">
+                            <input type="number" value="${item.quantity}" min="1" data-product-id="${item.id}" class="cart-item-qty" aria-label="Quantity for ${item.name}">
+                            <button class="secondary remove-from-cart-btn" data-product-id="${item.id}">Remove</button>
+                        </div>
+                        <div class="cart-item-price">$${itemTotal.toFixed(2)}</div>
+                    `;
+                    cartItemsContainer.appendChild(cartItemElement);
+                });
+
+                const shippingCost = subtotal > 0 && subtotal < 100 ? 5.00 : 0.00; // Example shipping rule
+                const total = subtotal + shippingCost; // No discount applied in this demo
+
+                document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+                document.getElementById('cart-shipping').textContent = `$${shippingCost.toFixed(2)}`;
+                document.getElementById('cart-discount').textContent = `-$0.00`; // Placeholder for discount
+                document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+
+                // Update checkout summary as well
+                document.getElementById('checkout-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+                document.getElementById('checkout-shipping').textContent = `$${shippingCost.toFixed(2)}`;
+                document.getElementById('checkout-discount').textContent = `-$0.00`;
+                document.getElementById('checkout-total').textContent = `$${total.toFixed(2)}`;
+            };
+
+            // Event listeners for quantity change and remove button
+            if (cartItemsContainer) {
+                cartItemsContainer.addEventListener('change', (e) => {
+                    if (e.target.classList.contains('cart-item-qty')) {
+                        const productId = e.target.getAttribute('data-product-id');
+                        const newQuantity = parseInt(e.target.value, 10);
+                        const itemIndex = cart.findIndex(item => item.id === productId);
+                        if (itemIndex > -1 && newQuantity >= 1) {
+                            cart[itemIndex].quantity = newQuantity;
+                            saveCart();
+                            updateCartCount();
+                            renderCart();
+                        } else if (newQuantity < 1) {
+                            // If quantity is set to 0 or less, remove the item
+                            cart = cart.filter(item => item.id !== productId);
+                            saveCart();
+                            updateCartCount();
+                            renderCart();
+                        }
+                    }
+                });
+
+                cartItemsContainer.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('remove-from-cart-btn')) {
+                        const productId = e.target.getAttribute('data-product-id');
+                        cart = cart.filter(item => item.id !== productId);
+                        saveCart();
+                        updateCartCount();
+                        renderCart();
+                    }
+                });
+            }
+
+            updateCartCount();
+            // Call renderCart whenever cart page is shown (or once on load if needed, but nav takes care of it)
+            // Example of how to trigger renderCart when cart-page becomes active:
+            const observer = new MutationObserver((mutations) => {
+                mutations.forEach((mutation) => {
+                    if (mutation.attributeName === 'class' && mutation.target.id === 'cart-page') {
+                        if (mutation.target.classList.contains('active')) {
+                            renderCart();
+                        }
+                    }
+                });
+            });
+            const cartPage = document.getElementById('cart-page');
+            if (cartPage) {
+                observer.observe(cartPage, { attributes: true });
+            }
+
+            // --- Product Detail Page Interactions ---
+            productCards.forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (!e.target.classList.contains('add-to-cart-btn')) { // Don't trigger if Add to Cart is clicked
+                        e.preventDefault();
+                        // In a real app, this would load product data based on ID
+                        // For this demo, just show the placeholder PDP
+                        showPage('product-detail-page');
+                        // Optionally update PDP content based on card clicked
+                        // Example: mainProductImage.src = card.querySelector('img').src;
+                        // document.querySelector('#product-detail-page h2').textContent = card.querySelector('h3').textContent;
+                        // document.querySelector('#product-detail-page .price').textContent = card.querySelector('.price').textContent;
+                    }
+                });
+            });
+
+            productThumbnails.forEach(thumbnail => {
+                thumbnail.addEventListener('click', () => {
+                    mainProductImage.src = thumbnail.getAttribute('data-full-src');
+                    productThumbnails.forEach(t => t.classList.remove('active'));
+                    thumbnail.classList.add('active');
+                });
+            });
+
+            variantOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    const parent = option.closest('.variant-options');
+                    parent.querySelectorAll('.variant-option').forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                    // In a real app, this would update stock, price, etc. based on variant
+                    const stockSpan = document.getElementById('current-stock');
+                    if (stockSpan) stockSpan.textContent = Math.floor(Math.random() * 20) + 5; // Mock stock update
+                });
+            });
+
+            // --- Auth Forms Logic ---
+            const showAuthForm = (formType) => {
+                showPage(formType === 'login' ? 'login-page' : 'signup-page');
+            };
+
+            authToggleLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showAuthForm(e.target.getAttribute('data-auth-toggle'));
+                });
+            });
+
+            // Set account page to show login/signup if not authenticated (placeholder)
+            document.querySelector('[data-nav-target="account-page"]').addEventListener('click', (e) => {
+                e.preventDefault();
+                // In a real app, check if user is logged in
+                const isLoggedIn = localStorage.getItem('khazanaAuthToken'); // Mock check
+                if (isLoggedIn) {
+                    showPage('account-page');
+                } else {
+                    showAuthForm('login');
+                }
+            });
+
+            if (loginForm) {
+                loginForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    loginError.hidden = true;
+                    loginSuccess.hidden = true;
+                    const email = document.getElementById('login-email').value;
+                    const password = document.getElementById('login-password').value;
+
+                    try {
+                        const response = await fetch('http://localhost:5001/api/auth/login', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ email, password })
+                        });
+
+                        const data = await response.json();
+
+                        if (response.ok) {
+                            loginSuccess.textContent = data.message || 'Login successful!';
+                            loginSuccess.hidden = false;
+                            // *** AUTHENTICATION SUCCESS ***
+                            // In a real application:
+                            // 1. Save the received JWT token (e.g., in localStorage)
+                            localStorage.setItem('khazanaAuthToken', data.token); // Assuming 'token' field
+                            // 2. Redirect to account page or dashboard
+                            showPage('account-page');
+                            // 3. Update UI to show logged-in state (e.g., change 'Account' button text to 'My Profile')
+                            console.log('Login successful. Token:', data.token);
+                        } else {
+                            loginError.textContent = data.message || 'Login failed. Please check your credentials.';
+                            loginError.hidden = false;
+                            console.error('Login failed:', data.message);
+                        }
+                    } catch (error) {
+                        loginError.textContent = 'Could not connect to the authentication server. Please try again later.';
+                        loginError.hidden = false;
+                        console.error('Network error during login:', error);
+                    }
+                });
+            }
+
+            if (signupForm) {
+                signupForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    signupError.hidden = true;
+                    signupSuccess.hidden = true;
+                    const email = document.getElementById('signup-email').value;
+                    const password = document.getElementById('signup-password').value;
+                    const confirmPassword = document.getElementById('signup-confirm-password').value;
+
+                    if (password !== confirmPassword) {
+                        signupError.textContent = 'Passwords do not match.';
+                        signupError.hidden = false;
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch('http://localhost:5001/api/auth/signup', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ email, password })
+                        });
+
+                        const data = await response.json();
+
+                        if (response.ok) {
+                            signupSuccess.textContent = data.message || 'Signup successful! Please login.';
+                            signupSuccess.hidden = false;
+                            signupForm.reset();
+                            // *** AUTHENTICATION SUCCESS ***
+                            // In a real application, you might automatically log them in
+                            // or direct them to the login page.
+                            showAuthForm('login');
+                            console.log('Signup successful:', data.message);
+                        } else {
+                            signupError.textContent = data.message || 'Signup failed. Please try again.';
+                            signupError.hidden = false;
+                            console.error('Signup failed:', data.message);
+                        }
+                    } catch (error) {
+                        signupError.textContent = 'Could not connect to the authentication server. Please try again later.';
+                        signupError.hidden = false;
+                        console.error('Network error during signup:', error);
+                    }
+                });
+            }
+
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // *** AUTHENTICATION LOGOUT ***
+                    // Remove auth token from storage
+                    localStorage.removeItem('khazanaAuthToken');
+                    alert('You have been logged out.');
+                    // Redirect to home or login page
+                    showPage('home-page');
+                    // Update UI to reflect logged-out state
+                });
+            }
+
+
+            // --- API Data Demo Logic ---
+            if (fetchDataBtn) {
+                fetchDataBtn.addEventListener('click', async () => {
+                    dataOutput.textContent = 'Fetching data...';
+                    try {
+                        const response = await fetch('http://localhost:5001/api/data');
+                        if (!response.ok) {
+                            // If the response is not OK (e.g., 404, 500), throw an error
+                            // Check if it's a JSON response first
+                            const errorText = await response.text();
+                            throw new Error(`HTTP error! Status: ${response.status}. Response: ${errorText}`);
+                        }
+                        const data = await response.json();
+                        dataOutput.textContent = JSON.stringify(data, null, 2);
+                    } catch (error) {
+                        dataOutput.textContent = `Failed to fetch data: ${error.message}. Is the backend running at http://localhost:5001?`;
+                        console.error('Error fetching data:', error);
+                    }
+                });
+            }
+
+            // --- Accordion Logic for FAQ ---
+            accordions.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                header.addEventListener('click', () => {
+                    item.classList.toggle('active');
+                });
+            });
+
+            // --- Filter UI Logic (Client-side only) ---
+            if (priceRangeInput && priceValueSpan) {
+                priceRangeInput.addEventListener('input', () => {
+                    priceValueSpan.textContent = `$0 - $${priceRangeInput.value}`;
+                });
+            }
+
+            colorOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    colorOptions.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                    // In a real app, this would trigger product filtering
+                    console.log('Selected color for filter:', option.getAttribute('data-color'));
+                });
+            });
+
+            // Initial render of cart, if on cart page (handled by observer)
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
